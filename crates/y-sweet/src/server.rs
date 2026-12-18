@@ -348,6 +348,8 @@ impl Server {
                 tracing::error!(
                     message = format!("Error persisting: {}", e),
                     event = "persist_error",
+                    doc_id = %doc_id,
+                    size_bytes = sync_kv.byte_size(),
                     error = ?e
                 );
             } else {
